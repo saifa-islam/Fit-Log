@@ -2,9 +2,14 @@
 
 FitLog is a responsive workout library and planning web application. Users can explore workouts, view workout details, create their daily plan, and save workouts for later.
 
+
 ## Live Link
 
-[Coming soon]
+https://fitlog-rho-pearl.vercel.app/
+
+## GitHub Repository
+
+https://github.com/saifa-islam/Fit-Log
 
 ## Features
 
