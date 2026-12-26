@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Suspense } from "react";
+import { WorkoutProvider } from "../context/WorkoutContext";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import Navbar from "../components/Navbar";
+import Footer from "@/components/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,9 +29,22 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        
-        {children}
+      <body className="flex flex-col bg-[#0E0F11] text-white min-h-screen">
+      
+      <WorkoutProvider>
+
+    <Suspense fallback={null}>
+        <Navbar />
+    </Suspense>
+
+    {children}
+
+    <Footer />
+
+    <ToastContainer position="top-right" theme="dark" />
+
+</WorkoutProvider>
+       
         
         </body>
     </html>

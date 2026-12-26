@@ -4,10 +4,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import React from 'react';
+import { useWorkout } from '../context/WorkoutContext';
 
 const Navbar = () => {
 
     const pathname = usePathname();
+    const { plan, saved } = useWorkout();
 
     return (
         <nav className="bg-[#0E0F11] border-b border-[#25262A]">
@@ -18,11 +20,11 @@ const Navbar = () => {
                 <div className="navbar-start">
 
                     {/* Mobile Dropdown */}
-                    <div className="dropdown">
+                    <div className="dropdown lg:hidden">
                         <div
                             tabIndex={0}
                             role="button"
-                            className="btn btn-ghost lg:hidden text-white px-2"
+                            className="btn btn-ghost text-white px-2"
                         >
                             <svg
                                 xmlns="http://www.w3.org/2000/svg"
@@ -63,7 +65,7 @@ const Navbar = () => {
                             alt="FitLog Logo"
                         />
 
-                        <span className="text-white font-bold text-lg">
+                        <span className="font-heading text-white font-bold text-lg">
                             FITLOG
                         </span>
                     </Link>
@@ -80,8 +82,8 @@ const Navbar = () => {
                                 href="/"
                                 className={`px-4 py-2 rounded-full ${
                                     pathname === '/'
-                                    ? 'bg-[#202911] text-[#C4FF00]'
-                                    : 'text-[#A1A1AA]'
+                                        ? 'bg-[#202911] text-[#C4FF00]'
+                                        : 'text-[#A1A1AA]'
                                 }`}
                             >
                                 Workouts
@@ -93,8 +95,8 @@ const Navbar = () => {
                                 href="/my-plan"
                                 className={`px-4 py-2 rounded-full ${
                                     pathname === '/my-plan'
-                                    ? 'bg-[#202911] text-[#C4FF00]'
-                                    : 'text-[#A1A1AA]'
+                                        ? 'bg-[#202911] text-[#C4FF00]'
+                                        : 'text-[#A1A1AA]'
                                 }`}
                             >
                                 My Plan
@@ -118,13 +120,13 @@ const Navbar = () => {
                         </span>
 
                         <span className="bg-[#C4FF00] text-black rounded-full w-5 h-5 flex items-center justify-center text-xs font-bold">
-                            0
+                            {plan.length}
                         </span>
                     </Link>
 
                     {/* Saved Count */}
                     <Link
-                        href="/my-plan"
+                        href="/my-plan?tab=saved"
                         className="flex items-center gap-2"
                     >
                         <span className="text-xs text-[#A1A1AA]">
@@ -132,7 +134,7 @@ const Navbar = () => {
                         </span>
 
                         <span className="border border-[#25262A] text-white rounded-full w-5 h-5 flex items-center justify-center text-xs">
-                            0
+                            {saved.length}
                         </span>
                     </Link>
 
